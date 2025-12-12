@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Session | FocusPact</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="session-mode">
+
+    <div id="bg-layer" class="bg-default"></div>
+    <div class="noise-overlay"></div>
+
+    <nav class="glass-nav minimal-nav">
+        <a href="index.html" class="back-link">&larr; Exit Library</a>
+        <div class="session-controls">
+             <button id="theme-btn" class="icon-btn">🎨 Change Atmosphere</button>
+        </div>
+    </nav>
+
+    <div id="theme-modal" class="hidden">
+        <div class="modal-content">
+            <h3>Select Your Environment</h3>
+            <p style="font-size: 0.8rem; color:#888; margin-bottom: 20px;">Choose a backdrop that helps you focus.</p>
+            <div class="theme-grid">
+                <button onclick="changeBg('default')">Midnight Library</button>
+                <button onclick="changeBg('rain')">Rainy Window</button>
+                <button onclick="changeBg('fireplace')">Warm Fireplace</button>
+                <button onclick="changeBg('forest')">Foggy Forest</button>
+            </div>
+            <button id="close-theme" class="btn-text" style="margin-top: 20px;">Close Menu</button>
+        </div>
+    </div>
+
+    <div class="session-container fade-in-up">
+        
+        <div class="glass-panel session-video">
+            <div class="overlay-ui">
+                <div class="live-indicator">
+                    <div class="blink-dot"></div> LIVE
+                </div>
+                <div class="partner-meta hidden" id="partner-info">
+                    <strong>Connected:</strong> <span id="partner-name">Searching...</span>
+                </div>
+            </div>
+            <div class="video-placeholder" id="video-feed">
+                <div class="scan-line"></div>
+                <p class="status-text">Initialize Pact to find partner...</p>
+                <div id="consent-phase" class="hidden">
+                    <h3>Camera Consent Required</h3>
+                    <p>Your partner has been found. Both users must consent to enable cameras.</p>
+                    <button id="allow-camera-btn" onclick="allowCamera()">Allow Camera</button>
+                    <button id="deny-camera-btn" onclick="denyCamera()">Deny Camera</button>
+                </div>
+                <div id="camera-active" class="hidden">
+                    <div id="report-explicit" class="report-btn">⚠️ Report Explicit Content</div>
+                </div>
+                <div id="signaling-ui" class="hidden">
+                    <h4>Connect with Study Partner</h4>
+                    <p>Create a room or join with a room ID to connect.</p>
+                    <button onclick="createRoom()">Create Room</button>
+                    <div id="room-info" class="hidden">
+                        <p>Share this Room ID: <span id="room-id-display"></span></p>
+                        <p>Waiting for partner...</p>
+                    </div>
+                    <input id="join-room-id" placeholder="Enter Room ID" />
+                    <button onclick="joinRoom()">Join Room</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel session-controls-panel">
+            
+            <div id="setup-phase">
+                <h2 style="font-family: var(--font-head);">Define Objective</h2>
+                <div class="input-group">
+                    <label>I will focus on:</label>
+                    <input type="text" id="task-input" placeholder="e.g. Calculus Chapter 4 Problem Set">
+                </div>
+                <div class="input-group">
+                    <label>Duration:</label>
+                    <select id="duration-select">
+                        <option value="25">25 Minutes (Pomodoro)</option>
+                        <option value="50" selected>50 Minutes (Deep Work)</option>
+                    </select>
+                </div>
+                <button id="start-btn" onclick="startSession()">Commit to Pact</button>
+                <p class="disclaimer">By clicking, you agree to the <a href="rules.html" target="_blank">Code of Conduct</a>.</p>
+            </div>
+
+            <div id="active-phase" class="hidden">
+                <div class="timer-box">
+                    <span id="timer">50:00</span>
+                    <div class="progress-ring">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,0.1)" stroke-width="6" fill="none"/>
+                            <circle id="progress-circle" cx="60" cy="60" r="54" stroke="var(--gold)" stroke-width="6" fill="none"
+                                    stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="session-motivation">
+                    <p id="motivation-quote">"The only way to do great work is to love what you do." - Steve Jobs</p>
+                </div>
+
+                <div class="session-motivation">
+                    <p id="motivation-quote">"The only way to do great work is to love what you do." - Steve Jobs</p>
+                </div>
+
+                <div class="current-task">
+                    <span class="label">Current Focus:</span>
+                    <p id="task-display">...</p>
+                </div>
+
+                <div class="emoji-panel">
+                    <h4>Send encouragement to your partner:</h4>
+                    <div class="emoji-buttons">
+                        <button onclick="sendEmoji('💪')" class="emoji-btn">💪</button>
+                        <button onclick="sendEmoji('🔥')" class="emoji-btn">🔥</button>
+                        <button onclick="sendEmoji('🎯')" class="emoji-btn">🎯</button>
+                        <button onclick="sendEmoji('⚡')" class="emoji-btn">⚡</button>
+                        <button onclick="sendEmoji('🌟')" class="emoji-btn">🌟</button>
+                        <button onclick="sendEmoji('🙌')" class="emoji-btn">🙌</button>
+                    </div>
+                    <div id="emoji-notifications" class="emoji-notifications"></div>
+                </div>
+
+                <button class="abort-btn" onclick="abortSession()">Break Pact (Penalty)</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
